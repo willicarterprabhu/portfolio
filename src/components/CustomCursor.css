@@ -1,0 +1,86 @@
+/* Hide the native cursor everywhere while the custom cursor is active */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+.cc-dot,
+.cc-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.cc-dot.cc-visible,
+.cc-ring.cc-visible {
+  opacity: 1;
+}
+
+/* ---------- Glowing dot — matches the site's purple -> pink -> orange gradient ---------- */
+.cc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, #EC4899 45%, #8B5CF6 100%);
+  box-shadow: 0 0 8px 2px rgba(236, 72, 153, 0.6), 0 0 18px 6px rgba(139, 92, 246, 0.35);
+}
+
+.cc-dot.cc-dot--active {
+  width: 5px;
+  height: 5px;
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, #FB923C 50%, #EC4899 100%);
+  box-shadow: 0 0 10px 3px rgba(251, 146, 60, 0.85), 0 0 24px 9px rgba(236, 72, 153, 0.5);
+}
+
+.cc-dot.cc-dot--down {
+  width: 6px;
+  height: 6px;
+}
+
+/* ---------- Hollow ring ---------- */
+.cc-ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 14px 2px rgba(139, 92, 246, 0.25), inset 0 0 10px rgba(236, 72, 153, 0.08);
+}
+
+.cc-ring.cc-ring--active {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(251, 146, 60, 0.85);
+  box-shadow: 0 0 26px 6px rgba(236, 72, 153, 0.4), 0 0 14px 3px rgba(251, 146, 60, 0.3),
+    inset 0 0 18px rgba(139, 92, 246, 0.15);
+}
+
+.cc-ring.cc-ring--down {
+  width: 26px;
+  height: 26px;
+}
+
+/* Never show on touch/coarse-pointer devices, as a CSS-level fallback
+   in addition to the JS guard in CustomCursor.jsx */
+@media (pointer: coarse) {
+  .cc-dot,
+  .cc-ring {
+    display: none;
+  }
+}
+
+/* Respect reduced motion: keep the cursor, but drop the size/glow
+   transitions so state changes are instant rather than animated */
+@media (prefers-reduced-motion: reduce) {
+  .cc-dot,
+  .cc-ring {
+    transition: opacity 0.15s linear;
+  }
+}
