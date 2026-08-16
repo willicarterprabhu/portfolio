@@ -1,12 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import CustomCursor from './components/CustomCursor';
+import SnowEffect from './components/SnowEffect';
 import profileImg from './assests/profile img.jpeg';
-
-// --- Icons (SVG) ---
-const IconSearch = () => <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
-const IconUsers = () => <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>;
-const IconBook = () => <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>;
+import profile2Img from './assests/profile2 img.jpeg';
 
 const FadeUp = ({ children, delay = 0, className = "", pop = false }) => (
   <motion.div
@@ -20,7 +17,62 @@ const FadeUp = ({ children, delay = 0, className = "", pop = false }) => (
   </motion.div>
 );
 
-const AboutSection = () => {
+const IconUser = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+const IconBriefcase = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  </svg>
+);
+
+const IconGraduation = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+    <path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5" />
+  </svg>
+);
+
+const IconLayers = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </svg>
+);
+
+const SKILLS = ["Java", "C", "SQL", "HTML", "CSS", "React"];
+const CERTS = ["Java Certified", "DSA Certified", "Cloud Technology"];
+
+const EDUCATION = [
+  { school: "Loyola-ICAM College of Engineering and Technology", label: "Degree" },
+  { school: "Vivekananda Polytechnic College", label: "Diploma" },
+  { school: "Jawahar Higher Secondary School", label: "Schooling · CBSE" },
+];
+
+const EXPERIENCE = [
+  {
+    eyebrow: "Internship",
+    org: "NLC India Limited",
+    title: "Smart EC Billing System",
+    desc: "Developed an electricity billing and occupancy management tool during my internship. Streamlined data entry and integrated backend logic to compute tariffs dynamically.",
+    glow: "purple",
+  },
+  {
+    eyebrow: "Personal Project",
+    org: "Activity Tracker",
+    title: "GoalTracker",
+    desc: "A responsive daily activity application built to monitor habits and goal progression, with robust backend state management.",
+    glow: "pink",
+  },
+];
+
+function AboutSection() {
   return (
     <section className="section" id="about">
       <div className="container">
@@ -30,110 +82,141 @@ const AboutSection = () => {
           </h3>
         </FadeUp>
 
-        <div className="about-grid">
-          {/* LEFT COLUMN: Summary & Education */}
-          <div className="about-col">
-            <FadeUp delay={0.1}>
-              <div className="about-summary-card">
-                <h4>
-                  ☆ I don't just write code — I build with purpose.
-                </h4>
-                <h4>
-                  ☆ I turn ideas into real products and problems into working solutions.
-                </h4>
-                <h4>
-                  ☆ I learn by building, break things by experimenting, and come back better.
-                </h4>
-                <h4>
-                  ☆ From AI to full-stack development, I keep pushing my limits.
-                </h4>
-                <h4>
-                  ☆ No shortcuts. No excuses. Just build, learn, repeat.
-                </h4>
+        <div className="about-b-layout">
+          {/* Sticky sidebar */}
+          <FadeUp delay={0.05} className="about-b-sidebar">
+            <div className="about-b-avatar-ring">
+              <div className="about-b-avatar-inner">
+                <img src={profile2Img} alt="Willi Carter Prabhu" />
               </div>
+            </div>
+            <div>
+              <div className="about-b-name">Willi Carter Prabhu</div>
+              <div className="about-b-role" >Student of Loyola</div>
+            </div>
+            <ul className="about-b-facts">
+              <li className="about-b-fact">
+                <span className="about-b-fact-label">Location</span>
+                <span className="about-b-fact-value">Cuddalore, Tamil Nadu</span>
+              </li>
+              <li className="about-b-fact">
+                <span className="about-b-fact-label">Status</span>
+                <span className="about-b-fact-value">Open to internships</span>
+              </li>
+              <li className="about-b-fact">
+                <span className="about-b-fact-label">Email</span>
+                <span className="about-b-fact-value">
+                  <a href="mailto:ajaycarter728@gmail.com">ajaycarter728@gmail.com</a>
+                </span>
+              </li>
+            </ul>
+          </FadeUp>
+
+          {/* Scrollable content */}
+          <div className="about-b-main">
+            {/* Who I am */}
+            <FadeUp delay={0.1} className="about-b-block">
+              <div className="about-b-block-header">
+                <div className="about-b-block-icon about-b-block-icon--violet">
+                  <IconUser />
+                </div>
+                <h4 className="about-b-block-title">Who I am</h4>
+              </div>
+              <p className="about-b-intro">
+                I'm someone who enjoys learning by doing. Whenever I come across a new concept or technology,
+                I like exploring it through projects, experimenting with different ideas, and understanding how things work behind the scenes.
+                Every project teaches me something new.
+              </p>
             </FadeUp>
 
-            <FadeUp delay={0.2} className="education-block">
-              <h4 className="about-subheading">Education</h4>
-              <div className="timeline">
-                <div className="timeline-item">
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-content">
-                    <h5>Loyola-ICAM College of Engineering and Technology</h5>
-                    <p>Degree</p>
-                  </div>
+            {/* Experience */}
+            <FadeUp delay={0.15} className="about-b-block">
+              <div className="about-b-block-header">
+                <div className="about-b-block-icon about-b-block-icon--pink">
+                  <IconBriefcase />
                 </div>
-                <div className="timeline-item">
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-content">
-                    <h5>Vivekananda Polytechnic College</h5>
-                    <p>Diploma</p>
-                  </div>
-                </div>
-                <div className="timeline-item">
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-content">
-                    <h5>Jawahar Higher Secondary School (CBSE)</h5>
-                    <p>Schooling</p>
-                  </div>
-                </div>
+                <h4 className="about-b-block-title">Experience</h4>
               </div>
-            </FadeUp>
-          </div>
-
-          {/* RIGHT COLUMN: Skills, Certs, Internship */}
-          <div className="about-col">
-            
-            <FadeUp delay={0.3} className="internship-block">
-              <h4 className="about-subheading">Experience</h4>
-              <div className="about-card highlight-card" data-cursor="interactive">
-                <div className="card-glow"></div>
-                <div className="card-eyebrow">Internship</div>
-                <h5>NLC India Limited</h5>
-                <p>Real-world application development and industry exposure.</p>
-              </div>
-            </FadeUp>
-
-            <FadeUp delay={0.4} className="skills-block">
-              <h4 className="about-subheading">Skills</h4>
-              <div className="skills-wrap">
-                {['Java', 'C', 'SQL', 'HTML', 'CSS', 'React'].map(skill => (
-                  <span key={skill} className="skill-pill" data-cursor="interactive">
-                    {skill}
-                  </span>
+              <div className="about-b-exp-grid">
+                {EXPERIENCE.map((item) => (
+                  <article
+                    key={item.title}
+                    className="about-b-exp-card"
+                    data-cursor="interactive"
+                  >
+                    <div className={`about-b-exp-card-glow about-b-exp-card-glow--${item.glow}`} />
+                    <div className="about-b-exp-eyebrow">{item.eyebrow}</div>
+                    <h4>{item.org}</h4>
+                    <div className="about-b-exp-subtitle">{item.title}</div>
+                    <p>{item.desc}</p>
+                  </article>
                 ))}
               </div>
             </FadeUp>
 
-            <FadeUp delay={0.5} className="certs-block" id="certs">
-              <h4 className="about-subheading">Certifications</h4>
-              <ul className="certs-list">
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                  Java Programming
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                  DSA (Data Structures & Algorithms)
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                  Cloud Technology
-                </li>
-              </ul>
+            {/* Education */}
+            <FadeUp delay={0.2} className="about-b-block">
+              <div className="about-b-block-header">
+                <div className="about-b-block-icon about-b-block-icon--cyan">
+                  <IconGraduation />
+                </div>
+                <h4 className="about-b-block-title">Education</h4>
+              </div>
+              <div className="about-b-timeline">
+                {EDUCATION.map((item) => (
+                  <div key={item.school} className="about-b-timeline-item">
+                    <div className="about-b-timeline-dot" />
+                    <h4>{item.school}</h4>
+                    <p>{item.label}</p>
+                  </div>
+                ))}
+              </div>
             </FadeUp>
 
+            {/* Skills & certifications */}
+            <FadeUp delay={0.25} className="about-b-block">
+              <div className="about-b-block-header">
+                <div className="about-b-block-icon about-b-block-icon--orange">
+                  <IconLayers />
+                </div>
+                <h4 className="about-b-block-title">Skills &amp; certifications</h4>
+              </div>
+              <div className="about-b-chips-group">
+                <span className="about-b-chips-label">Tech skills</span>
+                <div className="about-b-chips-row">
+                  {SKILLS.map((skill) => (
+                    <span key={skill} className="chip" data-cursor="interactive">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="about-b-chips-group">
+                <span className="about-b-chips-label">Certifications</span>
+                <div className="about-b-chips-row">
+                  {CERTS.map((cert) => (
+                    <span key={cert} className="chip chip--cert" data-cursor="interactive">
+                      {cert}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </FadeUp>
           </div>
         </div>
       </div>
     </section>
   );
-};
+}
 
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
-  const roles = ["CS Student", "Java Developer", "Cloud Enthusiast", "Problem Solver"];
+  const roles = ["CS Student", "Java Developer", "Editing", "web developer", "Focused in projects", "GYM freak", "Unstoppable"];
+
+  const line1Ref = useRef(null);
+  const line2Ref = useRef(null);
+  const photoWrapRef = useRef(null);
 
   // Contact Form State
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -144,6 +227,44 @@ function App() {
       setRoleIndex((prev) => (prev + 1) % roles.length);
     }, 2400);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const NAME_MAX_SHIFT = 220;
+    const PHOTO_MAX_RISE = 220;
+    const SCROLL_RANGE = 500;
+    let ticking = false;
+
+    function updateOnScroll() {
+      const y = window.scrollY;
+      const progress = Math.max(0, Math.min(1, y / SCROLL_RANGE));
+
+      if (line1Ref.current) {
+        line1Ref.current.style.transform = `translateX(${progress * NAME_MAX_SHIFT}px)`;
+      }
+      if (line2Ref.current) {
+        line2Ref.current.style.transform = `translateX(${-progress * NAME_MAX_SHIFT}px)`;
+      }
+      if (photoWrapRef.current) {
+        photoWrapRef.current.style.transform = `translateY(${-progress * PHOTO_MAX_RISE}px)`;
+        photoWrapRef.current.style.opacity = 1 - progress * 0.4;
+      }
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateOnScroll);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateOnScroll();
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const handleNavClick = () => {
@@ -173,7 +294,8 @@ function App() {
   return (
     <div className="page-wrapper">
       <CustomCursor />
-      
+      <SnowEffect />
+
       {/* BACKGROUND BLOBS */}
       <div className="blob-field">
         <div className="blob blob--purple"></div>
@@ -225,8 +347,10 @@ function App() {
             <FadeUp className="hero-content">
 
               <h1 className="hero-title">
-                <span className="gradient-text-hero">Willi carter </span> <br />
-                <span className="gradient-text-hero">Prabhu</span> <br />
+                <span ref={line1Ref} className="gradient-text-hero">Willi</span><br />
+              </h1>
+              <h1 className="hero-title2">
+                <span ref={line2Ref} className="gradient-text-hero">CARTER</span>
               </h1>
 
               <div className="hero-role">
@@ -252,16 +376,18 @@ function App() {
               </div>
             </FadeUp>
 
-            <FadeUp delay={0.2} className="avatar-wrapper">
-              <div className="avatar-orb avatar-orb--cyan"></div>
-              <div className="avatar-orb avatar-orb--conic"></div>
+            <div ref={photoWrapRef} className="hero-photo-wrapper">
+              <FadeUp delay={0.2} className="avatar-wrapper">
+                <div className="avatar-orb avatar-orb--cyan"></div>
+                <div className="avatar-orb avatar-orb--conic"></div>
 
-              <div className="avatar-ring">
-                <div className="avatar-inner" data-cursor="interactive">
-                  <img src={profileImg} alt="Willi Carter Prabhu" className="profile-img" />
+                <div className="avatar-ring">
+                  <div className="avatar-inner" data-cursor="interactive">
+                    <img src={profileImg} alt="Willi Carter Prabhu" className="profile-img" />
+                  </div>
                 </div>
-              </div>
-            </FadeUp>
+              </FadeUp>
+            </div>
           </div>
         </section>
 
