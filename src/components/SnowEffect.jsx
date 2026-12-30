@@ -135,8 +135,13 @@ const SnowEffect = () => {
       time++;
       ctx.clearRect(0, 0, width, height);
 
-      // rgba(138, 26, 43) is the dark maroon color for light background
-      const colorRGB = '138, 26, 43';
+      // Smoothly blend from red (138, 26, 43) to amber (255, 186, 70) across p 0.55 -> 0.60
+      const dRaw = parseFloat(document.documentElement.style.getPropertyValue('--sunset-d'));
+      const d = Number.isFinite(dRaw) ? dRaw : (document.documentElement.classList.contains('sunset-dark') ? 1 : 0);
+      const r = Math.round(138 + (255 - 138) * d);
+      const g = Math.round(26 + (186 - 26) * d);
+      const b = Math.round(43 + (70 - 43) * d);
+      const colorRGB = `${r}, ${g}, ${b}`;
 
       flakes.forEach((flake) => {
         // Normal fall

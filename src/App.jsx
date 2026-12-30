@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import CustomCursor from './components/CustomCursor';
 import SnowEffect from './components/SnowEffect';
+import SunsetScenery from './components/SunsetScenery';
 import profileImg from './assests/profile img.jpeg';
 import profile2Img from './assests/profile2 img.jpeg';
 import internProImg from './assests/intern-pro.jpeg';
@@ -83,10 +84,6 @@ const PROJECTS = [
     title: "Smart EC Billing System",
     desc: "Dynamic electricity billing and occupancy management platform built for automated tariff computations and streamlined data workflows.",
     tags: ["Java", "HTML/CSS", "React", "MySQL"],
-    stats: [
-      { value: "100%", label: "Tariff Accuracy" },
-      { value: "30%", label: "Faster Billing" }
-    ],
     demoUrl: "https://eb-billing-system.vercel.app/",
     githubUrl: "https://github.com/willicarterprabhu/EB-Billing-System.git",
     isEven: false,
@@ -99,10 +96,6 @@ const PROJECTS = [
     title: "MediloopAI",
     desc: "Unlike a regular medicine-ordering platform, MediLoop AI focuses on the entire medicine lifecycle from understanding a prescription to ordering medicines and responsibly returning unused or expired ones.",
     tags: ["Java", "React", "HTML/CSS", "MySQL", "FastAPI", "Python"],
-    stats: [
-      { value: "Daily", label: "Streak Tracking" },
-      { value: "100%", label: "Offline-First" }
-    ],
     demoUrl: "https://mediloop-ai-flame.vercel.app/login",
     githubUrl: "https://github.com/willicarterprabhu/MediloopAI.git",
     isEven: true,
@@ -115,10 +108,6 @@ const PROJECTS = [
     title: "Bio Spotter",
     desc: "Platform for identifying biodiversity species and exploring nature taxonomy with structured, instant query search.",
     tags: ["Java", "HTML/CSS", "MySQL",],
-    stats: [
-      { value: "50+", label: "Species Cataloged" },
-      { value: "<100ms", label: "Query Speed" }
-    ],
     demoUrl: "https://bio-spotter-frontend.vercel.app/",
     githubUrl: "https://github.com/willicarterprabhu/Bio-Spotter.git",
     isEven: false,
@@ -287,6 +276,18 @@ function AboutSection() {
   );
 }
 
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smoothstep = (a, b, v) => {
+  const t = clamp01((v - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+const mixRgb = (a, b, t, alpha = 1) => {
+  const r = Math.round(a[0] + (b[0] - a[0]) * t);
+  const g = Math.round(a[1] + (b[1] - a[1]) * t);
+  const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+  return alpha === 1 ? `rgb(${r}, ${g}, ${bl})` : `rgba(${r}, ${g}, ${bl}, ${alpha})`;
+};
+
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
@@ -327,6 +328,31 @@ function App() {
         photoWrapRef.current.style.transform = `translateY(${-progress * PHOTO_MAX_RISE}px)`;
         photoWrapRef.current.style.opacity = 1 - progress * 0.4;
       }
+
+      // Smooth theme transition from p 0.55 to 0.60
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pageProgress = maxScroll > 0 ? clamp01(y / maxScroll) : 0;
+      const d = smoothstep(0.55, 0.60, pageProgress);
+      const rootStyle = document.documentElement.style;
+
+      rootStyle.setProperty('--sunset-d', d.toFixed(4));
+      rootStyle.setProperty('--text', mixRgb([74, 13, 34], [251, 233, 228], d));
+      rootStyle.setProperty('--heading-color', mixRgb([74, 13, 34], [255, 217, 160], d));
+      rootStyle.setProperty('--text-muted', mixRgb([74, 13, 34], [251, 233, 228], d, 0.88));
+      rootStyle.setProperty('--text-dim', mixRgb([122, 68, 82], [251, 233, 228], d, 0.72));
+      rootStyle.setProperty('--bg-elev', mixRgb([255, 255, 255], [55, 14, 52], d, (0.60 + 0.04 * d).toFixed(3)));
+      rootStyle.setProperty('--bg-elev-2', mixRgb([255, 255, 255], [68, 18, 64], d, 0.76));
+      rootStyle.setProperty('--header-bg', mixRgb([253, 251, 250], [34, 10, 36], d, 0.68));
+      rootStyle.setProperty('--mobile-nav-bg', mixRgb([253, 251, 250], [24, 7, 28], d, 0.95));
+      rootStyle.setProperty('--input-bg', mixRgb([255, 255, 255], [32, 10, 34], d, 0.72));
+      rootStyle.setProperty('--border', mixRgb([107, 15, 46], [255, 217, 160], d, 0.22));
+
+      if (d >= 0.5) {
+        document.documentElement.classList.add('sunset-dark');
+      } else {
+        document.documentElement.classList.remove('sunset-dark');
+      }
+
       ticking = false;
     }
 
@@ -338,10 +364,13 @@ function App() {
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     updateOnScroll();
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      document.documentElement.classList.remove('sunset-dark');
     };
   }, []);
 
@@ -371,6 +400,7 @@ function App() {
 
   return (
     <div className="page-wrapper">
+      <SunsetScenery />
       <CustomCursor />
       <SnowEffect />
 
@@ -551,14 +581,16 @@ function App() {
                       </div>
 
                       {/* 2-Stat Row */}
-                      <div className="project-stats-row">
-                        {project.stats.map((stat, sIdx) => (
-                          <div key={sIdx} className="project-stat-box">
-                            <span className="project-stat-val">{stat.value}</span>
-                            <span className="project-stat-lbl">{stat.label}</span>
-                          </div>
-                        ))}
-                      </div>
+                      {project.stats?.length > 0 && (
+                        <div className="project-stats-row">
+                          {project.stats.map((stat, sIdx) => (
+                            <div key={sIdx} className="project-stat-box">
+                              <span className="project-stat-val">{stat.value}</span>
+                              <span className="project-stat-lbl">{stat.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
 
                       {/* Action buttons */}
                       <div className="project-card-actions">
