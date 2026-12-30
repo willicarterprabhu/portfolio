@@ -4,6 +4,10 @@ import CustomCursor from './components/CustomCursor';
 import SnowEffect from './components/SnowEffect';
 import profileImg from './assests/profile img.jpeg';
 import profile2Img from './assests/profile2 img.jpeg';
+import internProImg from './assests/intern-pro.jpeg';
+import activityTrackImg from './assests/Activity-track.jpeg';
+import biospotterImg from './assests/Biospotter.jpeg';
+import MediloopAI from './assests/MediloopAI.png';
 
 const FadeUp = ({ children, delay = 0, className = "", pop = false }) => (
   <motion.div
@@ -46,6 +50,20 @@ const IconLayers = () => (
   </svg>
 );
 
+const IconExternal = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    <polyline points="15 3 21 3 21 9" />
+    <line x1="10" y1="14" x2="21" y2="3" />
+  </svg>
+);
+
+const IconGithub = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+  </svg>
+);
+
 const SKILLS = ["Java", "C", "SQL", "HTML", "CSS", "React"];
 const CERTS = ["Java Certified", "DSA Certified", "Cloud Technology"];
 
@@ -53,6 +71,58 @@ const EDUCATION = [
   { school: "Loyola-ICAM College of Engineering and Technology", label: "Degree" },
   { school: "Vivekananda Polytechnic College", label: "Diploma" },
   { school: "Jawahar Higher Secondary School", label: "Schooling · CBSE" },
+];
+const PROJECT_METRICS = [
+];
+const PROJECTS = [
+  {
+    id: "01",
+    img: internProImg,
+    alt: "Smart EC Billing System",
+    eyebrow: "Internship · NLC India Limited",
+    title: "Smart EC Billing System",
+    desc: "Dynamic electricity billing and occupancy management platform built for automated tariff computations and streamlined data workflows.",
+    tags: ["Java", "HTML/CSS", "React", "MySQL"],
+    stats: [
+      { value: "100%", label: "Tariff Accuracy" },
+      { value: "30%", label: "Faster Billing" }
+    ],
+    demoUrl: "https://eb-billing-system.vercel.app/",
+    githubUrl: "https://github.com/willicarterprabhu/EB-Billing-System.git",
+    isEven: false,
+  },
+  {
+    id: "02",
+    img: MediloopAI,
+    alt: "MediloopAI",
+    eyebrow: "Personal Project",
+    title: "MediloopAI",
+    desc: "Unlike a regular medicine-ordering platform, MediLoop AI focuses on the entire medicine lifecycle from understanding a prescription to ordering medicines and responsibly returning unused or expired ones.",
+    tags: ["Java", "React", "HTML/CSS", "MySQL", "FastAPI", "Python"],
+    stats: [
+      { value: "Daily", label: "Streak Tracking" },
+      { value: "100%", label: "Offline-First" }
+    ],
+    demoUrl: "https://mediloop-ai-flame.vercel.app/login",
+    githubUrl: "https://github.com/willicarterprabhu/MediloopAI.git",
+    isEven: true,
+  },
+  {
+    id: "03",
+    img: biospotterImg,
+    alt: "Bio Spotter",
+    eyebrow: "Personal Project",
+    title: "Bio Spotter",
+    desc: "Platform for identifying biodiversity species and exploring nature taxonomy with structured, instant query search.",
+    tags: ["Java", "HTML/CSS", "MySQL",],
+    stats: [
+      { value: "50+", label: "Species Cataloged" },
+      { value: "<100ms", label: "Query Speed" }
+    ],
+    demoUrl: "https://bio-spotter-frontend.vercel.app/",
+    githubUrl: "https://github.com/willicarterprabhu/Bio-Spotter.git",
+    isEven: false,
+  },
 ];
 
 const EXPERIENCE = [
@@ -200,6 +270,14 @@ function AboutSection() {
                     </span>
                   ))}
                 </div>
+              </div>
+              <div className="about-b-linkedin-wrap">
+                <a href="https://linkedin.com/in/willicarter" className="connect-btn" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z" />
+                  </svg>
+                  LinkedIn
+                </a>
               </div>
             </FadeUp>
           </div>
@@ -413,97 +491,102 @@ function App() {
         <AboutSection />
 
         {/* PROJECTS SECTION */}
-        <section className="section" id="projects">
-          <div className="container">
+        <section className="section projects-section" id="projects">
+          {/* Background dot grid and ambient blur orbs */}
+          <div className="projects-bg-dots" aria-hidden="true" />
+          <div className="projects-glow-orb projects-glow-orb--top-right" aria-hidden="true" />
+          <div className="projects-glow-orb projects-glow-orb--bottom-left" aria-hidden="true" />
+
+          <div className="container" style={{ position: 'relative', zIndex: 1 }}>
             <FadeUp>
-              <h3 className="section-heading">Projects</h3>
+              <h3 className="section-heading">
+                <span className="gradient-text-hero">Projects</span>
+              </h3>
             </FadeUp>
 
-            <div className="zigzag-track">
-              {/* SVG connecting spine — smooth S-curve */}
-              <svg className="zigzag-spine" viewBox="0 0 100 700" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="zigGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--purple)" />
-                    <stop offset="50%" stopColor="var(--pink)" />
-                    <stop offset="100%" stopColor="var(--cyan)" />
-                  </linearGradient>
-                </defs>
-                {/* Thick dark road track */}
-                <path
-                  d="M 28,45 C 28,90 72,88 72,175 C 72,262 28,262 28,350 C 28,438 72,438 72,525 C 72,612 28,612 28,670"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.04)"
-                  strokeWidth="11"
-                  strokeLinecap="round"
-                />
-                {/* Animated dashed center line */}
-                <path
-                  className="zigzag-dash-line"
-                  d="M 28,45 C 28,90 72,88 72,175 C 72,262 28,262 28,350 C 28,438 72,438 72,525 C 72,612 28,612 28,670"
-                  fill="none"
-                  stroke="url(#zigGrad)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeDasharray="10 8"
-                />
-              </svg>
+            {/* Metrics Strip */}
+            <FadeUp delay={0.1} className="projects-metrics-strip">
+              {PROJECT_METRICS.map((metric, idx) => (
+                <div key={idx} className="projects-metric-card" data-cursor="interactive">
+                  <div className="projects-metric-val gradient-text">{metric.value}</div>
+                  <div className="projects-metric-label">{metric.label}</div>
+                  <div className="projects-metric-sub">{metric.sub}</div>
+                </div>
+              ))}
+            </FadeUp>
 
-              {/* Project 01 — far left */}
-              <FadeUp pop className="showcase-panel project-pop zz-pos-1">
-                <div className="overlay-stat">
-                  <div className="stat-card stat-overlay-card">
-                    <span className="stat-number">01</span>
-                  </div>
-                </div>
-                <div className="showcase-glow" style={{ background: "var(--purple)" }}></div>
-                <div className="showcase-eyebrow">Internship · NLC India Limited</div>
-                <h3 className="showcase-title">Smart EC Billing System</h3>
-                <p className="showcase-desc">
-                  Developed an electricity billing and occupancy management tool during my internship. Streamlined data entry processes and integrated backend logic to compute tariffs dynamically.
-                </p>
-                <div className="showcase-tags">
-                  <span className="tag">Java</span>
-                  <span className="tag">HTML</span>
-                  <span className="tag">CSS</span>
-                </div>
-              </FadeUp>
+            {/* Functional Vertical Timeline */}
+            <div className="projects-timeline">
+              {/* Central dashed spine */}
+              <div className="projects-timeline-spine" aria-hidden="true" />
 
-              {/* Project 02 — center-right */}
-              <FadeUp pop delay={0.1} className="showcase-panel project-pop zz-pos-2">
-                <div className="overlay-stat">
-                  <div className="stat-card stat-overlay-card">
-                    <span className="stat-number">02</span>
+              {PROJECTS.map((project, idx) => (
+                <FadeUp key={project.id} delay={0.15 * (idx + 1)} className={`projects-timeline-item ${project.isEven ? 'projects-timeline-item--even' : 'projects-timeline-item--odd'}`}>
+                  {/* Numbered circular node on spine */}
+                  <div className="timeline-node" data-cursor="interactive">
+                    <span>{project.id}</span>
                   </div>
-                </div>
-                <div className="showcase-glow" style={{ background: "var(--pink)" }}></div>
-                <h3 className="showcase-title">Activity Tracker</h3>
-                <p className="showcase-desc">
-                  GoalTracker is a responsive daily activity application built to monitor habits and goal progression. Built focusing on robust backend state management.
-                </p>
-                <div className="showcase-tags">
-                  <span className="tag">Java</span>
-                </div>
-              </FadeUp>
 
-              {/* Project 03 — far right */}
-              <FadeUp pop delay={0.1} className="showcase-panel project-pop zz-pos-3">
-                <div className="overlay-stat">
-                  <div className="stat-card stat-overlay-card">
-                    <span className="stat-number">03</span>
+                  {/* Project card */}
+                  <div className="project-timeline-card">
+                    {/* Media Column */}
+                    <div className="project-card-media">
+                      <img src={project.img} alt={project.alt} className="project-card-img" />
+                      <div className="project-card-img-badge">{project.id}</div>
+                    </div>
+
+                    {/* Content Column */}
+                    <div className="project-card-content">
+                      <div className="project-card-eyebrow">{project.eyebrow}</div>
+                      <h4 className="project-card-title">{project.title}</h4>
+                      <p className="project-card-desc">{project.desc}</p>
+
+                      {/* Tech stack pill badges */}
+                      <div className="project-card-tags">
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="chip" data-cursor="interactive">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* 2-Stat Row */}
+                      <div className="project-stats-row">
+                        {project.stats.map((stat, sIdx) => (
+                          <div key={sIdx} className="project-stat-box">
+                            <span className="project-stat-val">{stat.value}</span>
+                            <span className="project-stat-lbl">{stat.label}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Action buttons */}
+                      <div className="project-card-actions">
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-btn project-btn--primary"
+                          data-cursor="interactive"
+                        >
+                          <IconExternal />
+                          Live demo
+                        </a>
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-btn project-btn--ghost"
+                          data-cursor="interactive"
+                        >
+                          <IconGithub />
+                          GitHub
+                        </a>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className="showcase-glow" style={{ background: "var(--cyan)" }}></div>
-                <h3 className="showcase-title">Bio Spotter</h3>
-                <p className="showcase-desc">
-                  BioSpotter provides an efficient platform for identifying species and exploring biodiversity through technology.
-                </p>
-                <div className="showcase-tags">
-                  <span className="tag">Java</span>
-                  <span className="tag">HTML</span>
-                  <span className="tag">CSS</span>
-                </div>
-              </FadeUp>
+                </FadeUp>
+              ))}
             </div>
           </div>
         </section>

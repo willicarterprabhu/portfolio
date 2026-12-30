@@ -249,6 +249,11 @@ ol {
   font-style: italic;
 }
 
+.about-b-timeline-item {
+  color: #0A0A10;
+  font-weight: 100;
+}
+
 .about-b-timeline-dot {
   position: relative;
   left: 10px;
@@ -500,12 +505,12 @@ ol {
 .hero-title {
   position: relative;
   z-index: 1;
-  font-family: var(--font-display);
   font-size: clamp(9rem, 10vw, 300px);
   font-weight: 900;
   text-transform: uppercase;
   line-height: 1.05;
   letter-spacing: -1px;
+  margin-left: 40px;
   margin-bottom: 8px;
   font-style: italic;
 }
@@ -539,13 +544,12 @@ ol {
 .hero-title2 {
   position: relative;
   z-index: 1;
-  font-family: var(--font-display);
   font-size: clamp(9rem, 10vw, 300px);
   font-weight: 900;
   text-transform: uppercase;
   line-height: 1.05;
   letter-spacing: -1px;
-  margin-left: 100px;
+  margin-left: 140px;
   margin-bottom: 8px;
   font-style: italic;
 }
@@ -580,7 +584,7 @@ ol {
 .hero-photo-wrapper {
   position: relative;
   z-index: 3;
-  margin-left: -100px;
+  margin-left: -150px;
 }
 
 .avatar-wrapper {
@@ -1244,116 +1248,498 @@ ol {
   transition: opacity 0.45s ease;
 }
 
-.showcase-panel:hover .overlay-stat {
-  opacity: 0;
-}
-
-.stat-overlay-card {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(247, 239, 239, 0.60);
-  backdrop-filter: blur(2px);
-  margin: 0;
-  border-radius: 0;
-}
-
-/* ── Pop-up: Framer Motion handles scroll trigger via whileInView ── */
-
-/* ── Showcase panel base ─────────────────────────────── */
-.showcase-panel {
-  background: linear-gradient(135deg, #1B1230, #221533, #170F26);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 52px 48px;
+/* ══════════════════════════════════════════════════════════
+   PROJECTS SECTION (TIMELINE & SHOWCASE)
+   ══════════════════════════════════════════════════════════ */
+.projects-section {
   position: relative;
   overflow: hidden;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  padding: 100px 0;
 }
 
-.showcase-panel:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(122, 12, 46, 0.12);
-}
-
-.showcase-glow {
+/* Background low-opacity dot-grid texture */
+.projects-bg-dots {
   position: absolute;
-  width: 300px;
-  height: 300px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(var(--purple) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft-blurred decorative corner glow orbs */
+.projects-glow-orb {
+  position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.10;
-  top: -60px;
-  right: -60px;
-  background: var(--pink);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.showcase-eyebrow {
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin-bottom: 16px;
+.projects-glow-orb--top-right {
+  top: 2%;
+  right: -10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(175, 16, 47, 0.25) 0%, rgba(124, 12, 46, 0.08) 50%, transparent 70%);
+  filter: blur(75px);
+  opacity: 0.25;
+}
+
+.projects-glow-orb--bottom-left {
+  bottom: 2%;
+  left: -8%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(124, 12, 46, 0.25) 0%, rgba(230, 57, 80, 0.08) 50%, transparent 70%);
+  filter: blur(75px);
+  opacity: 0.25;
+}
+
+/* ── Metrics Strip (4-column row under section header) ───── */
+.projects-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 36px 0 68px;
   position: relative;
+  z-index: 2;
 }
 
-.showcase-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 16px;
-  position: relative;
-}
-
-.showcase-desc {
-  color: #ffffff;
-  font-size: 1rem;
-  line-height: 1.7;
-  max-width: 620px;
-  margin-bottom: 24px;
-  position: relative;
-}
-
-.showcase-tags {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-  position: relative;
-}
-
-.tag {
-  padding: 6px 14px;
-  background: #F7EFEF;
+.projects-metric-card {
+  background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+}
+
+.projects-metric-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 12, 46, 0.45);
+  box-shadow: 0 8px 24px rgba(124, 12, 46, 0.08);
+}
+
+.projects-metric-val {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.projects-metric-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.projects-metric-sub {
   font-size: 0.78rem;
-  font-weight: 600;
   color: var(--text-muted);
 }
 
-.showcase-link {
+/* ── Timeline Container & Central Spine ─────────────────── */
+/*
+  Single source of truth for the spine's horizontal center.
+  Both .projects-timeline-spine and .timeline-node reference
+  --spine-center so they can NEVER drift apart.
+*/
+.projects-timeline {
+  --spine-center: calc(50% - 40px);
+  /* desktop: shifted left of true center */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 68px;
+  margin-top: 20px;
+  z-index: 2;
+}
+
+.projects-timeline-spine {
+  position: absolute;
+  top: 10px;
+  bottom: 40px;
+  /* Use the shared variable — left edge of the 2px line sits at center minus 1px */
+  left: calc(var(--spine-center) - 1px);
+  width: 2px;
+  /* No transform needed: the calc already centers the 2px bar */
+  transform: none;
+  background-image: repeating-linear-gradient(to bottom,
+      var(--pink) 0,
+      var(--pink) 8px,
+      transparent 8px,
+      transparent 16px);
+  opacity: 0.35;
+  z-index: 1;
+}
+
+/* Timeline Item (Node + Card) */
+.projects-timeline-item {
+  position: relative;
+  width: 100%;
+}
+
+/* Circular Numbered Node on Spine */
+.timeline-node {
+  position: absolute;
+  top: -19px;
+  /*
+    Center the 38px circle on the exact same axis as the spine.
+    left: --spine-center brings the left edge to the center line;
+    translateX(-50%) shifts it back by half its own width.
+    This mirrors how the spine line is centered, so both share
+    the same geometric center regardless of parent widths.
+  */
+  left: var(--spine-center);
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--purple);
+  box-shadow: 0 0 0 5px var(--bg), 0 4px 14px rgba(124, 12, 46, 0.2);
+  z-index: 5;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projects-timeline-item:hover .timeline-node {
+  transform: translateX(-50%) scale(1.1);
+  border-color: var(--purple);
+  box-shadow: 0 0 0 5px var(--bg), 0 6px 20px rgba(124, 12, 46, 0.35);
+}
+
+/* ── Project Card (Alternating Image/Text) ──────────────── */
+.project-timeline-card {
+  display: flex;
+  align-items: center;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  gap: 32px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projects-timeline-item--odd .project-timeline-card {
+  flex-direction: row;
+}
+
+.projects-timeline-item--even .project-timeline-card {
+  flex-direction: row-reverse;
+}
+
+.project-timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 12, 46, 0.4);
+  box-shadow: 0 16px 40px rgba(124, 12, 46, 0.12);
+}
+
+/* Media Column */
+.project-card-media {
+  flex: 0 0 46%;
+  width: 46%;
+  max-width: 46%;
+  height: 280px;
+  max-height: 280px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #110508;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.project-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s ease, filter 0.4s ease;
+}
+
+.project-timeline-card:hover .project-card-img {
+  transform: scale(1.04);
+}
+
+.project-card-img-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-family: monospace;
+  font-size: 0.82rem;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  z-index: 3;
+}
+
+/* Content Column */
+.project-card-content {
+  flex: 1 1 54%;
+  min-width: 0;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-card-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 8px;
+}
+
+.project-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.project-card-desc {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+/* 2-Stat Row */
+.project-stats-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.project-stat-box {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-stat-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--purple);
+  line-height: 1.1;
+}
+
+.project-stat-lbl {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Action Buttons */
+.project-card-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.project-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  font-size: 0.95rem;
+  gap: 8px;
+  padding: 10px 22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.project-btn svg {
+  flex-shrink: 0;
+}
+
+.project-btn--primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  border: 1.5px solid #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.project-btn--primary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #000;
+}
+
+.project-btn--ghost {
+  background: transparent;
   color: var(--text);
-  position: relative;
-  transition: color 0.25s;
+  border: 1.5px solid var(--border);
 }
 
-.showcase-link:hover {
-  color: var(--pink);
+.project-btn--ghost:hover {
+  background: var(--bg);
+  border-color: var(--pink);
+  color: var(--purple);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 12, 46, 0.08);
 }
 
-@media (max-width: 768px) {
-  .showcase-panel {
-    padding: 32px 24px;
+/* ── Responsive Behavior (Collapse below 980px) ─────────── */
+@media (max-width: 980px) {
+  .projects-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  /*
+    Mobile spine axis: change --spine-center to a fixed px value so both
+    the spine bar and the node circles stay in perfect sync.
+    The spine bar uses calc(var(--spine-center) - 1px) and the node
+    uses left: var(--spine-center) + translateX(-50%), so they share
+    the exact same center at 22px.
+  */
+  .projects-timeline {
+    --spine-center: 22px;
+    gap: 48px;
+  }
+
+  /* Spine: left edge = 22px - 1px = 21px  → center at 22px */
+  .projects-timeline-spine {
+    left: calc(var(--spine-center) - 1px);
+    transform: none;
+  }
+
+  /* Node: left = 22px, shifted left by 50% of its own width → center at 22px */
+  .timeline-node {
+    left: var(--spine-center);
+    transform: translateX(-50%);
+  }
+
+  .projects-timeline-item:hover .timeline-node {
+    transform: translateX(-50%) scale(1.1);
+  }
+
+  /* Push card content clear of the spine + node (22px spine + 19px node radius ≈ 54px) */
+  .projects-timeline-item {
+    padding-left: 54px;
+  }
+
+  .projects-timeline-item--odd .project-timeline-card,
+  .projects-timeline-item--even .project-timeline-card {
+    flex-direction: column !important;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .project-card-media {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    height: 210px;
+    max-height: 210px;
+  }
+
+  .project-card-content {
+    flex: none;
+    width: 100%;
+    padding: 0;
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .projects-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  /* Further collapse: shift spine axis to 14px */
+  .projects-timeline {
+    --spine-center: 14px;
+  }
+
+  .projects-timeline-item {
+    padding-left: 44px;
+  }
+
+  /* Spine: left edge = 14px - 1px = 13px → center at 14px */
+  .projects-timeline-spine {
+    left: calc(var(--spine-center) - 1px);
+    transform: none;
+  }
+
+  /* Node: left = 14px, translateX(-50%) → center at 14px */
+  .timeline-node {
+    left: var(--spine-center);
+    width: 32px;
+    height: 32px;
+    font-size: 0.78rem;
+    top: -16px;
+  }
+
+  .project-timeline-card {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .project-card-media {
+    height: 200px;
+    max-height: 200px;
+  }
+
+  .project-stats-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .project-card-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .project-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -1766,7 +2152,7 @@ textarea.form-input {
   padding: 12px 16px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 .about-b-fact-label {
@@ -2028,7 +2414,7 @@ textarea.form-input {
   padding: 8px 16px;
   background: var(--bg-elev-2);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-muted);
@@ -2103,5 +2489,48 @@ textarea.form-input {
 
   .about-b-fact {
     max-width: none;
+  }
+}
+
+/* ── LinkedIn button in About section ──────────────────── */
+.about-b-linkedin-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  width: 100%;
+}
+
+.connect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #7A0C2E, #E63950);
+  border: 1.5px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0px #000;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 24px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.connect-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.connect-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+@media (max-width: 520px) {
+  .about-b-linkedin-wrap {
+    justify-content: flex-start;
   }
 }

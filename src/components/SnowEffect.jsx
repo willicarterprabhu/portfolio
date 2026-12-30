@@ -12,7 +12,8 @@ const SnowEffect = () => {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    let animationFrameId;
+    let animationFrameId = null;
+    let isRunning = false;
     let flakes = [];
     let width = 0;
     let height = 0;
@@ -22,9 +23,13 @@ const SnowEffect = () => {
 
     let lastScrollY = window.scrollY;
     let scrollOffset = 0;
+    let time = 0;
 
-    const heroEl = document.getElementById('home');
-    let heroBottom = window.innerHeight;
+    const getFadeEnd = () => {
+      const heroEl = document.getElementById('home');
+      const heroHeight = heroEl ? heroEl.offsetHeight : window.innerHeight;
+      return Math.max(150, heroHeight * 0.75);
+    };
 
     const updateSize = () => {
       width = window.innerWidth;
@@ -34,8 +39,11 @@ const SnowEffect = () => {
       canvas.height = height * dpr;
       ctx.scale(dpr, dpr);
 
-      if (heroEl) {
-        heroBottom = heroEl.offsetHeight || window.innerHeight;
+      const fadeEnd = getFadeEnd();
+      if (window.scrollY < fadeEnd) {
+        startLoop();
+      } else {
+        stopLoop();
       }
     };
 
@@ -65,51 +73,78 @@ const SnowEffect = () => {
       mouse.y = -1000;
     };
 
+    const stopLoop = () => {
+      if (isRunning) {
+        isRunning = false;
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+        if (ctx && width && height) {
+          ctx.clearRect(0, 0, width, height);
+        }
+      }
+    };
+
+    const startLoop = () => {
+      if (!isRunning) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const delta = currentScrollY - lastScrollY;
       lastScrollY = currentScrollY;
       scrollOffset -= delta; // visually push upward
+
+      const fadeEnd = getFadeEnd();
+      if (currentScrollY < fadeEnd) {
+        if (!isRunning) {
+          startLoop();
+        }
+      } else {
+        if (isRunning) {
+          stopLoop();
+        }
+      }
     };
 
-    updateSize();
-    initFlakes();
-    window.addEventListener('resize', updateSize);
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    let time = 0;
-
     const render = () => {
-      time++;
-      const currentScrollY = window.scrollY;
-      
-      // Calculate opacity based on scroll past hero bottom
-      let globalOpacity = 1;
-      const fadeStart = Math.max(0, heroBottom - 200);
-      if (currentScrollY > fadeStart) {
-        globalOpacity = Math.max(0, 1 - (currentScrollY - fadeStart) / 400);
-      }
+      if (!isRunning) return;
 
-      // Pause loop if fully faded out
-      if (globalOpacity <= 0) {
-        animationFrameId = requestAnimationFrame(render);
+      const currentScrollY = window.scrollY;
+      const fadeEnd = getFadeEnd();
+
+      if (currentScrollY >= fadeEnd) {
+        stopLoop();
         return;
       }
 
+      // Smooth scroll-driven opacity strictly based on hero height (1 at top, 0 at fadeEnd)
+      const progress = Math.min(1, Math.max(0, currentScrollY / fadeEnd));
+      const smoothProgress = progress * progress * (3 - 2 * progress);
+      const globalOpacity = 1 - smoothProgress;
+
+      if (globalOpacity <= 0) {
+        stopLoop();
+        return;
+      }
+
+      time++;
       ctx.clearRect(0, 0, width, height);
-      
+
       // rgba(138, 26, 43) is the dark maroon color for light background
       const colorRGB = '138, 26, 43';
 
-      flakes.forEach(flake => {
+      flakes.forEach((flake) => {
         // Normal fall
         flake.y += flake.speedY;
 
         // Keep internal y bounded to prevent precision loss over long running times
         if (flake.y > height * 2) {
-            flake.y %= height;
+          flake.y %= height;
         }
 
         // Calculate rendered position
@@ -134,7 +169,7 @@ const SnowEffect = () => {
         if (distance < repelRadius && distance > 0) {
           const force = ((repelRadius - distance) / repelRadius) ** 2;
           const displacement = force * 4; // Adjust push strength here
-          
+
           flake.baseX += (dx / distance) * displacement;
           flake.y += (dy / distance) * displacement;
         }
@@ -149,14 +184,20 @@ const SnowEffect = () => {
       animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    updateSize();
+    initFlakes();
+
+    window.addEventListener('resize', updateSize);
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('resize', updateSize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(animationFrameId);
+      stopLoop();
     };
   }, []);
 
@@ -177,3 +218,4 @@ const SnowEffect = () => {
 };
 
 export default SnowEffect;
+
