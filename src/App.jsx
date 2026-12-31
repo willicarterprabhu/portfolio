@@ -1,12 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import CustomCursor from './components/CustomCursor';
+import GlowCursor from './components/GlowCursor';
 import SnowEffect from './components/SnowEffect';
 import SunsetScenery from './components/SunsetScenery';
+import ParticleText from './components/ParticleText';
+import FallingText from './components/FallingText';
+import SplitText from './components/SplitText';
 import profileImg from './assests/profile img.jpeg';
 import profile2Img from './assests/profile2 img.jpeg';
 import internProImg from './assests/intern-pro.jpeg';
-import activityTrackImg from './assests/Activity-track.jpeg';
+import ActivitytrackerImg from './assests/Activitytracker.jpeg';
 import biospotterImg from './assests/Biospotter.jpeg';
 import MediloopAI from './assests/MediloopAI.png';
 
@@ -69,11 +73,10 @@ const SKILLS = ["Java", "C", "SQL", "HTML", "CSS", "React"];
 const CERTS = ["Java Certified", "DSA Certified", "Cloud Technology"];
 
 const EDUCATION = [
-  { school: "Loyola-ICAM College of Engineering and Technology", label: "Degree" },
-  { school: "Vivekananda Polytechnic College", label: "Diploma" },
-  { school: "Jawahar Higher Secondary School", label: "Schooling · CBSE" },
-];
-const PROJECT_METRICS = [
+  { school: "By chance I'll go higher and higher [not yet decided]" },
+  { school: "Loyola-ICAM College of Engineering and Technology" },
+  { school: "Vivekananda Polytechnic College" },
+  { school: "Jawahar Higher Secondary School CBSE" },
 ];
 const PROJECTS = [
   {
@@ -112,34 +115,39 @@ const PROJECTS = [
     githubUrl: "https://github.com/willicarterprabhu/Bio-Spotter.git",
     isEven: false,
   },
+  {
+    id: "04",
+    img: ActivitytrackerImg,
+    alt: "Activitytrack",
+    eyebrow: "Personal Project",
+    title: "Activity tracker",
+    desc: "A simple and intuitive application that tracks daily activities, monitors productivity, and helps users build consistent habits through organized activity records and progress tracking.",
+    tags: ["Java", "HTML/CSS",],
+    demoUrl: "https://bio-spotter-frontend.vercel.app/",
+    githubUrl: "https://github.com/willicarterprabhu/Bio-Spotter.git",
+    isEven: false,
+  },
 ];
 
-const EXPERIENCE = [
-  {
-    eyebrow: "Internship",
-    org: "NLC India Limited",
-    title: "Smart EC Billing System",
-    desc: "Developed an electricity billing and occupancy management tool during my internship. Streamlined data entry and integrated backend logic to compute tariffs dynamically.",
-    glow: "purple",
-  },
-  {
-    eyebrow: "Personal Project",
-    org: "Activity Tracker",
-    title: "GoalTracker",
-    desc: "A responsive daily activity application built to monitor habits and goal progression, with robust backend state management.",
-    glow: "pink",
-  },
-];
+const STORY_OF_ME_TEXT =
+  "A nrml guy who hasn't a big dreams came to the chennai for higher studies before I did my diploma now Bachelors, yeah came to chennai met lot of people and got exhausted in a small small things and all becoz its all new for me(city, college, people and their habits) everything was new for me so, i started apt to the situation where I can be ME! actual ME!! yeah still fighting for my peace and will do it my rest of my life and make my surrounding better and cool hearted people.";
 
 function AboutSection() {
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   return (
     <section className="section" id="about">
       <div className="container">
-        <FadeUp>
-          <h3 className="section-heading">
-            <span className="gradient-text-hero">About Me</span>
-          </h3>
-        </FadeUp>
+        <h3 className="section-heading">
+          <span className="comet" data-comet-anim="true">
+            <span className="comet-mask">
+              <span className="gradient-text-hero">Explore Me</span>
+            </span>
+            <span className="comet-streak" aria-hidden="true" />
+          </span>
+        </h3>
 
         <div className="about-b-layout">
           {/* Sticky sidebar */}
@@ -150,68 +158,48 @@ function AboutSection() {
               </div>
             </div>
             <div>
-              <div className="about-b-name">Willi Carter Prabhu</div>
+              <div className="about-b-name comet comet--sm" data-comet-anim="true">
+                <span className="comet-mask">
+                  <span className="about-b-name-text">Willi Carter Prabhu</span>
+                </span>
+                <span className="comet-streak" aria-hidden="true" />
+              </div>
               <div className="about-b-role" >Student of Loyola</div>
             </div>
-            <ul className="about-b-facts">
-              <li className="about-b-fact">
-                <span className="about-b-fact-label">Location</span>
-                <span className="about-b-fact-value">Cuddalore, Tamil Nadu</span>
-              </li>
-              <li className="about-b-fact">
-                <span className="about-b-fact-label">Status</span>
-                <span className="about-b-fact-value">Open to internships</span>
-              </li>
-              <li className="about-b-fact">
-                <span className="about-b-fact-label">Email</span>
-                <span className="about-b-fact-value">
-                  <a href="mailto:ajaycarter728@gmail.com">ajaycarter728@gmail.com</a>
-                </span>
-              </li>
-            </ul>
           </FadeUp>
 
           {/* Scrollable content */}
           <div className="about-b-main">
             {/* Who I am */}
-            <FadeUp delay={0.1} className="about-b-block">
-              <div className="about-b-block-header">
-                <div className="about-b-block-icon about-b-block-icon--violet">
-                  <IconUser />
+            <div className="about-b-block">
+              <FadeUp delay={0.1}>
+                <div className="about-b-block-header">
+                  <div className="about-b-block-icon about-b-block-icon--violet">
+                    <IconUser />
+                  </div>
+                  <h4 className="about-b-block-title wipe" data-title-anim="wipe" data-text="Who I am">Story of Me</h4>
                 </div>
-                <h4 className="about-b-block-title">Who I am</h4>
-              </div>
-              <p className="about-b-intro">
-                I'm someone who enjoys learning by doing. Whenever I come across a new concept or technology,
-                I like exploring it through projects, experimenting with different ideas, and understanding how things work behind the scenes.
-                Every project teaches me something new.
-              </p>
-            </FadeUp>
-
-            {/* Experience */}
-            <FadeUp delay={0.15} className="about-b-block">
-              <div className="about-b-block-header">
-                <div className="about-b-block-icon about-b-block-icon--pink">
-                  <IconBriefcase />
-                </div>
-                <h4 className="about-b-block-title">Experience</h4>
-              </div>
-              <div className="about-b-exp-grid">
-                {EXPERIENCE.map((item) => (
-                  <article
-                    key={item.title}
-                    className="about-b-exp-card"
-                    data-cursor="interactive"
-                  >
-                    <div className={`about-b-exp-card-glow about-b-exp-card-glow--${item.glow}`} />
-                    <div className="about-b-exp-eyebrow">{item.eyebrow}</div>
-                    <h4>{item.org}</h4>
-                    <div className="about-b-exp-subtitle">{item.title}</div>
-                    <p>{item.desc}</p>
-                  </article>
-                ))}
-              </div>
-            </FadeUp>
+              </FadeUp>
+              {prefersReducedMotion ? (
+                <p className="about-b-intro">{STORY_OF_ME_TEXT}</p>
+              ) : (
+                <SplitText
+                  text={STORY_OF_ME_TEXT}
+                  className="about-b-intro"
+                  tag="p"
+                  effect="blur"
+                  splitType="words"
+                  delay={30}
+                  duration={0.8}
+                  trigger="view"
+                  threshold={0.1}
+                  rootMargin="0px"
+                  textAlign="left"
+                  loop={false}
+                  hoverEffect="none"
+                />
+              )}
+            </div>
 
             {/* Education */}
             <FadeUp delay={0.2} className="about-b-block">
@@ -219,7 +207,7 @@ function AboutSection() {
                 <div className="about-b-block-icon about-b-block-icon--cyan">
                   <IconGraduation />
                 </div>
-                <h4 className="about-b-block-title">Education</h4>
+                <h4 className="about-b-block-title wipe" data-title-anim="wipe" data-text="Education">Education</h4>
               </div>
               <div className="about-b-timeline">
                 {EDUCATION.map((item) => (
@@ -238,7 +226,7 @@ function AboutSection() {
                 <div className="about-b-block-icon about-b-block-icon--orange">
                   <IconLayers />
                 </div>
-                <h4 className="about-b-block-title">Skills &amp; certifications</h4>
+                <h4 className="about-b-block-title wipe" data-title-anim="wipe" data-text="Skills & certifications">Skills &amp; certifications</h4>
               </div>
               <div className="about-b-chips-group">
                 <span className="about-b-chips-label">Tech skills</span>
@@ -259,14 +247,6 @@ function AboutSection() {
                     </span>
                   ))}
                 </div>
-              </div>
-              <div className="about-b-linkedin-wrap">
-                <a href="https://linkedin.com/in/willicarter" className="connect-btn" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z" />
-                  </svg>
-                  LinkedIn
-                </a>
               </div>
             </FadeUp>
           </div>
@@ -291,6 +271,20 @@ const mixRgb = (a, b, t, alpha = 1) => {
 function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [showGlowCursor, setShowGlowCursor] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches
+  );
+  const [heroSolidVisible, setHeroSolidVisible] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const [heroCanvasMounted, setHeroCanvasMounted] = useState(() =>
+    typeof window === 'undefined'
+      ? false
+      : !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const roles = ["CS Student", "Java Developer", "Editing", "web developer", "Focused in projects", "GYM freak", "Unstoppable"];
 
   const line1Ref = useRef(null);
@@ -349,8 +343,10 @@ function App() {
 
       if (d >= 0.5) {
         document.documentElement.classList.add('sunset-dark');
+        setIsDarkTheme(true);
       } else {
         document.documentElement.classList.remove('sunset-dark');
+        setIsDarkTheme(false);
       }
 
       ticking = false;
@@ -367,10 +363,153 @@ function App() {
     window.addEventListener('resize', onScroll, { passive: true });
     updateOnScroll();
 
+    const mq = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const onMqChange = () => setShowGlowCursor(mq.matches);
+    mq.addEventListener('change', onMqChange);
+
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      mq.removeEventListener('change', onMqChange);
       document.documentElement.classList.remove('sunset-dark');
+    };
+  }, []);
+
+  useEffect(() => {
+    const wipeTargets = document.querySelectorAll('[data-title-anim="wipe"]');
+    const cometTargets = document.querySelectorAll('[data-comet-anim="true"]');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      wipeTargets.forEach((el) => el.classList.add('is-animating'));
+      cometTargets.forEach((el) => {
+        const maskEl = el.querySelector('.comet-mask');
+        const streakEl = el.querySelector('.comet-streak');
+        if (maskEl) {
+          maskEl.style.webkitMaskImage = '';
+          maskEl.style.maskImage = '';
+        }
+        if (streakEl) streakEl.style.opacity = '0';
+      });
+      return;
+    }
+
+    const wipeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-animating');
+            void entry.target.offsetWidth;
+            entry.target.classList.add('is-animating');
+          } else {
+            entry.target.classList.remove('is-animating');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    wipeTargets.forEach((el) => wipeObserver.observe(el));
+
+    const rafMap = new WeakMap();
+    const easeInOut = (t) =>
+      t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+    const hideComet = (el) => {
+      const prevRaf = rafMap.get(el);
+      if (prevRaf) {
+        cancelAnimationFrame(prevRaf);
+        rafMap.delete(el);
+      }
+      const maskEl = el.querySelector('.comet-mask');
+      const streakEl = el.querySelector('.comet-streak');
+      if (maskEl) {
+        const hiddenMask = 'linear-gradient(90deg, transparent 0%, transparent 100%)';
+        maskEl.style.webkitMaskImage = hiddenMask;
+        maskEl.style.maskImage = hiddenMask;
+      }
+      if (streakEl) {
+        streakEl.style.opacity = '0';
+        streakEl.style.left = '0px';
+      }
+    };
+
+    const playComet = (el) => {
+      const prevRaf = rafMap.get(el);
+      if (prevRaf) cancelAnimationFrame(prevRaf);
+
+      const maskEl = el.querySelector('.comet-mask');
+      const streakEl = el.querySelector('.comet-streak');
+      if (!maskEl || !streakEl) return;
+
+      const DURATION = 1300;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const raw = Math.min(1, (now - startTime) / DURATION);
+        const e = easeInOut(raw);
+        const width = maskEl.offsetWidth || 1;
+        const x = e * width;
+
+        if (raw < 1) {
+          if (x <= 0.5) {
+            const hiddenMask = 'linear-gradient(90deg, transparent 0%, transparent 100%)';
+            maskEl.style.webkitMaskImage = hiddenMask;
+            maskEl.style.maskImage = hiddenMask;
+          } else {
+            const fadeStart = Math.max(0, x - 30).toFixed(1);
+            const fadeEnd = x.toFixed(1);
+            const grad = `linear-gradient(90deg, #000 0px, #000 ${fadeStart}px, transparent ${fadeEnd}px, transparent 100%)`;
+            maskEl.style.webkitMaskImage = grad;
+            maskEl.style.maskImage = grad;
+          }
+
+          let op = 1;
+          if (raw < 0.12) op = raw / 0.12;
+          else if (raw > 0.85) op = (1 - raw) / 0.15;
+          streakEl.style.opacity = op.toFixed(3);
+          streakEl.style.left = `${x.toFixed(1)}px`;
+
+          rafMap.set(el, requestAnimationFrame(step));
+        } else {
+          maskEl.style.webkitMaskImage = '';
+          maskEl.style.maskImage = '';
+          streakEl.style.opacity = '0';
+          streakEl.style.left = `${width}px`;
+          rafMap.delete(el);
+        }
+      };
+
+      rafMap.set(el, requestAnimationFrame(step));
+    };
+
+    cometTargets.forEach((el) => hideComet(el));
+
+    const cometObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            if (!el.dataset.cometActive) {
+              el.dataset.cometActive = '1';
+              playComet(el);
+            }
+          } else {
+            delete el.dataset.cometActive;
+            hideComet(el);
+          }
+        });
+      },
+      { threshold: 0 }
+    );
+
+    cometTargets.forEach((el) => cometObserver.observe(el));
+
+    return () => {
+      wipeObserver.disconnect();
+      cometObserver.disconnect();
+      cometTargets.forEach((el) => {
+        const prevRaf = rafMap.get(el);
+        if (prevRaf) cancelAnimationFrame(prevRaf);
+      });
     };
   }, []);
 
@@ -380,21 +519,44 @@ function App() {
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
-    setFormStatus({ type: 'loading', message: 'Sending...' });
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    setFormStatus({ type: 'loading', message: '' });
+
+    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setFormStatus({
+        type: 'error',
+        message: '✕ Failed to send your message. Please try again.',
+      });
+      return;
+    }
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({ name, email, message })
       });
-      if (res.ok) {
-        setFormStatus({ type: 'success', message: 'Message sent successfully! (Demo mode)' });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success === true) {
+        setFormStatus({
+          type: 'success',
+          message: '✓ Message sent successfully!',
+        });
         setFormData({ name: '', email: '', message: '' });
       } else {
-        setFormStatus({ type: 'error', message: 'Failed to send message.' });
+        setFormStatus({
+          type: 'error',
+          message: '✕ Failed to send your message. Please try again.',
+        });
       }
     } catch (err) {
-      setFormStatus({ type: 'error', message: 'Network error.' });
+      setFormStatus({
+        type: 'error',
+        message: '✕ Failed to send your message. Please try again.',
+      });
     }
   };
 
@@ -402,6 +564,29 @@ function App() {
     <div className="page-wrapper">
       <SunsetScenery />
       <CustomCursor />
+      {showGlowCursor && (
+        <GlowCursor
+          theme={isDarkTheme ? 'dark' : 'light'}
+          color={isDarkTheme ? '#ffb347' : '#b3123a'}
+          secondaryColor={isDarkTheme ? '#ff6a2b' : '#ff6a5c'}
+          intensity={0.9}
+          trailWidth={2.5}
+          linger={0.7}
+          glow={0.7}
+          hotspot={0.3}
+          followSpeed={0.8}
+          clickBurst
+          quality="medium"
+          maxDevicePixelRatio={1.5}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            pointerEvents: 'none',
+            zIndex: 500,
+            ...(isDarkTheme ? { mixBlendMode: 'screen' } : {}),
+          }}
+        />
+      )}
       <SnowEffect />
 
       {/* BACKGROUND BLOBS */}
@@ -429,7 +614,6 @@ function App() {
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#certs">Certs</a>
             <a href="#contact">Contact</a>
           </nav>
 
@@ -455,10 +639,53 @@ function App() {
             <FadeUp className="hero-content">
 
               <h1 className="hero-title">
-                <span ref={line1Ref} className="gradient-text-hero">Willi</span><br />
+                <span
+                  ref={line1Ref}
+                  className={`gradient-text-hero hero-name-solid ${heroSolidVisible ? 'is-visible' : ''}`}
+                >
+                  Willi
+                </span>
+                {heroCanvasMounted && (
+                  <ParticleText
+                    text="WILLI"
+                    fontStyle="italic"
+                    fontWeight="900"
+                    color={isDarkTheme ? '#ffd9a0' : '#9c0f30'}
+                    intro="gather"
+                    trigger="mount"
+                    clickBurst={false}
+                    pointerRepel={0}
+                    idleDrift={0}
+                    particleSize={3}
+                    density={5}
+                    onGatherDone={() => setHeroSolidVisible(true)}
+                    onComplete={() => setHeroCanvasMounted(false)}
+                  />
+                )}
+                <br />
               </h1>
               <h1 className="hero-title2">
-                <span ref={line2Ref} className="gradient-text-hero">CARTER</span>
+                <span
+                  ref={line2Ref}
+                  className={`gradient-text-hero hero-name-solid ${heroSolidVisible ? 'is-visible' : ''}`}
+                >
+                  CARTER
+                </span>
+                {heroCanvasMounted && (
+                  <ParticleText
+                    text="CARTER"
+                    fontStyle="italic"
+                    fontWeight="900"
+                    color={isDarkTheme ? '#ffd9a0' : '#9c0f30'}
+                    intro="gather"
+                    trigger="mount"
+                    clickBurst={false}
+                    pointerRepel={0}
+                    idleDrift={0}
+                    particleSize={3}
+                    density={5}
+                  />
+                )}
               </h1>
 
               <div className="hero-role">
@@ -474,13 +701,22 @@ function App() {
                 </motion.span>
               </div>
 
-              <p className="hero-desc">
-                Hi, I'm Willi Carter Prabhu. A CS student who breaks problems down before coding.
-                Let's dive into my profile
-              </p>
-
-              <div className="hero-buttons">
-                <a href="#projects" className="btn btn-gradient">View My Work</a>
+              <div className="hero-desc">
+                Hey myself willi carter. As a nrml guy who has slightly interest on smth to do with the technology
+                <div className="hero-explore-line">
+                  <span>Wanna explore me?</span>
+                  <span className="hero-falling-slot">
+                    <FallingText
+                      text="THEN SCROLL DOWN MAN!!"
+                      trigger="hover"
+                      restoreDelay={2}
+                      gravity={1}
+                      fontSize="inherit"
+                      theme={isDarkTheme ? 'dark' : 'light'}
+                      className="hero-falling-phrase"
+                    />
+                  </span>
+                </div>
               </div>
             </FadeUp>
 
@@ -528,22 +764,14 @@ function App() {
           <div className="projects-glow-orb projects-glow-orb--bottom-left" aria-hidden="true" />
 
           <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-            <FadeUp>
-              <h3 className="section-heading">
-                <span className="gradient-text-hero">Projects</span>
-              </h3>
-            </FadeUp>
-
-            {/* Metrics Strip */}
-            <FadeUp delay={0.1} className="projects-metrics-strip">
-              {PROJECT_METRICS.map((metric, idx) => (
-                <div key={idx} className="projects-metric-card" data-cursor="interactive">
-                  <div className="projects-metric-val gradient-text">{metric.value}</div>
-                  <div className="projects-metric-label">{metric.label}</div>
-                  <div className="projects-metric-sub">{metric.sub}</div>
-                </div>
-              ))}
-            </FadeUp>
+            <h3 className="section-heading">
+              <span className="comet" data-comet-anim="true">
+                <span className="comet-mask">
+                  <span className="gradient-text-hero">Works DONE !</span>
+                </span>
+                <span className="comet-streak" aria-hidden="true" />
+              </span>
+            </h3>
 
             {/* Functional Vertical Timeline */}
             <div className="projects-timeline">
@@ -623,94 +851,16 @@ function App() {
           </div>
         </section>
 
-        {/* SKILLS */}
-        <section className="section" id="skills">
-          <div className="container">
-            <FadeUp>
-              <h2 className="section-eyebrow">— Technical Arsenal</h2>
-              <h3 className="section-heading">Tools of the trade</h3>
-            </FadeUp>
-
-            <div className="skills-grid">
-              {[
-                { name: "Java", tag: "Backend / Core", icon: "J", color: "#E76F00" },
-                { name: "C", tag: "Programming", icon: "C", color: "#A8B9CC" },
-                { name: "SQL", tag: "Database", icon: "DB", color: "#336791" },
-                { name: "HTML", tag: "Frontend", icon: "H5", color: "#E34F26" },
-                { name: "CSS", tag: "Styling", icon: "C3", color: "#1572B6" }
-              ].map((skill, idx) => (
-                <FadeUp delay={idx * 0.05} key={idx} className="skill-card">
-                  <div className="skill-icon" style={{ background: skill.color }}>{skill.icon}</div>
-                  <div>
-                    <div className="skill-name">{skill.name}</div>
-                    <div className="skill-tag">{skill.tag}</div>
-                  </div>
-                </FadeUp>
-              ))}
-
-              <FadeUp delay={0.25} className="skill-card dashed">
-                <div className="skill-icon" style={{ background: "transparent", border: "1px dashed #fff" }}>☁️</div>
-                <div>
-                  <div className="skill-name">Cloud Tech</div>
-                  <div className="skill-tag">Currently learning</div>
-                </div>
-              </FadeUp>
-            </div>
-          </div>
-        </section>
-
-        {/* EDUCATION & CERTS */}
-        <section className="section" id="certs">
-          <div className="container">
-            <FadeUp>
-              <h2 className="section-eyebrow">— Background</h2>
-              <h3 className="section-heading">Education & Certifications</h3>
-            </FadeUp>
-
-            <div className="about-grid" style={{ marginBottom: "60px" }}>
-              <div className="edu-stack">
-                {[
-                  { label: "Degree", title: "Loyola ICAM College of Engineering & Tech", desc: "B.Tech Computer Science" },
-                  { label: "Diploma", title: "Vivekananda Polytechnic College", desc: "Computer Engineering" },
-                  { label: "Schooling", title: "Jawahar Higher Secondary School", desc: "CBSE Board" }
-                ].map((edu, idx) => (
-                  <FadeUp delay={idx * 0.1} key={idx} className="edu-card">
-                    <div className="edu-label">{edu.label}</div>
-                    <div className="edu-info">
-                      <h3>{edu.title}</h3>
-                      <p>{edu.desc}</p>
-                    </div>
-                  </FadeUp>
-                ))}
-              </div>
-            </div>
-
-            <div className="certs-grid">
-              {[
-                { title: "Java Development", desc: "Comprehensive training in core Java and object-oriented programming principles." },
-                { title: "Data Structures & Algorithms", desc: "Advanced problem solving techniques and algorithm optimization." },
-                { title: "Cloud Technology", desc: "Foundational concepts in cloud computing and modern infrastructure." }
-              ].map((cert, idx) => (
-                <FadeUp delay={idx * 0.1} key={idx} className="cert-card">
-                  <div className="cert-glow" style={{ background: ['var(--purple)', 'var(--pink)', 'var(--cyan)'][idx] }}></div>
-                  <h3>{cert.title}</h3>
-                  <p>{cert.desc}</p>
-                </FadeUp>
-              ))}
-            </div>
-          </div>
-        </section>
-
-
         {/* QUOTE */}
         <section className="quote-section">
           <div className="container">
             <FadeUp>
-              <div className="quote-mark gradient-text">"</div>
               <p className="quote-text">
                 Technology never stops changing, and neither should we. Curiosity is the best tool a developer can have.
               </p>
-              <div className="quote-author">— Willi Carter Prabhu</div>
+              <div className="quote-mark gradient-text">"It'll be boring even some times I get motivated reading this phrase"</div>
+              <div className="quote-author">-Ajay</div>
+              <div className="quote-author">(vera yaarum ella adhuvum naathan second name)</div>
             </FadeUp>
           </div>
         </section>
@@ -719,7 +869,14 @@ function App() {
         <section className="section">
           <div className="container">
             <FadeUp>
-              <div className="cta-banner">
+              <div
+                className="cta-banner"
+                onPointerMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`);
+                }}
+              >
                 <h2>Have an internship or project in mind? Let's build it together.</h2>
                 <a href="#contact" className="btn-dark">Reach Out Now</a>
               </div>
@@ -730,10 +887,14 @@ function App() {
         {/* CONTACT SETION */}
         <section className="section" id="contact">
           <div className="container">
-            <FadeUp>
-              <h2 className="section-eyebrow">— Contact</h2>
-              <h3 className="section-heading">Let's connect</h3>
-            </FadeUp>
+            <h3 className="section-heading">
+              <span className="comet" data-comet-anim="true">
+                <span className="comet-mask">
+                  <span className="gradient-text-hero">Let's connect</span>
+                </span>
+                <span className="comet-streak" aria-hidden="true" />
+              </span>
+            </h3>
 
             <div className="contact-grid">
               <FadeUp className="contact-rows">
@@ -741,7 +902,7 @@ function App() {
                   <div className="contact-icon-box">📧</div>
                   <div>
                     <div className="contact-label">Email</div>
-                    <div className="contact-value"><a href="mailto:ajaycarter728@gmail.com">ajaycarter728@gmail.com</a></div>
+                    <div className="contact-value"><a href="mailto:willicarterprabhu.28csb@licet.ac.in">willicarterprabhu.28csb@licet.ac.in</a></div>
                   </div>
                 </div>
                 <div className="contact-row">
@@ -755,14 +916,14 @@ function App() {
                   <div className="contact-icon-box">📍</div>
                   <div>
                     <div className="contact-label">Location</div>
-                    <div className="contact-value">Cuddalore, Tamil Nadu</div>
+                    <div className="contact-value">Chennai, Tamil Nadu</div>
                   </div>
                 </div>
                 <div className="contact-row">
                   <div className="contact-icon-box">🔗</div>
                   <div>
                     <div className="contact-label">LinkedIn</div>
-                    <div className="contact-value"><a href="#">linkedin.com/in/willicarter</a></div>
+                    <div className="contact-value"><a href="https://www.linkedin.com/in/willi-carter-prabhu-4480a2293?utm_source=share_via&utm_content=profile&utm_medium=member_android">linkedin.com/in/willicarter</a></div>
                   </div>
                 </div>
               </FadeUp>
@@ -774,7 +935,7 @@ function App() {
                     <input
                       type="text"
                       className="form-input"
-                      placeholder="John Doe"
+                      placeholder="Dropdown Your Name"
                       required
                       value={formData.name}
                       onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -785,7 +946,7 @@ function App() {
                     <input
                       type="email"
                       className="form-input"
-                      placeholder="john@example.com"
+                      placeholder="Dropdown Your Email"
                       required
                       value={formData.email}
                       onChange={e => setFormData({ ...formData, email: e.target.value })}
@@ -795,23 +956,24 @@ function App() {
                     <label>Message</label>
                     <textarea
                       className="form-input"
-                      placeholder="Hello, I'd like to discuss an opportunity..."
+                      placeholder="Wanna convey anything....just drop it here"
                       required
                       value={formData.message}
                       onChange={e => setFormData({ ...formData, message: e.target.value })}
                     ></textarea>
                   </div>
-                  <button type="submit" className="btn btn-gradient">
+                  <button type="submit" className="btn btn-gradient" disabled={formStatus.type === 'loading'}>
                     {formStatus.type === 'loading' ? 'Sending...' : 'Send Message'}
                   </button>
-                  {formStatus.message && (
-                    <div className={formStatus.type === 'success' ? 'form-success' : 'form-note'} style={formStatus.type === 'error' ? { color: 'red' } : {}}>
-                      {formStatus.type === 'success' && '✓ '} {formStatus.message}
+                  {formStatus.message && formStatus.type !== 'loading' && (
+                    <div
+                      className={formStatus.type === 'success' ? 'form-success' : 'form-error'}
+                      role={formStatus.type === 'success' ? 'status' : 'alert'}
+                      aria-live={formStatus.type === 'success' ? 'polite' : 'assertive'}
+                    >
+                      {formStatus.message}
                     </div>
                   )}
-                  <div className="form-note">
-                    * Note: This form connects to a demo Express backend.
-                  </div>
                 </form>
               </FadeUp>
             </div>
@@ -823,38 +985,6 @@ function App() {
       <footer className="footer">
         <div className="container">
           <div className="footer-grid">
-            <div>
-              <div className="footer-brand">carter<span className="gradient-text">.dev</span></div>
-              <p className="footer-blurb">
-                Building robust software solutions, eager to learn, and always adapting to modern technology standard.
-              </p>
-              <div className="footer-socials">
-                <a href="#" className="social-icon">IN</a>
-                <a href="#" className="social-icon">GH</a>
-                <a href="#" className="social-icon">TW</a>
-              </div>
-            </div>
-
-            <div>
-              <div className="footer-heading">Quick Links</div>
-              <div className="footer-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#projects">Experience</a>
-              </div>
-            </div>
-
-            <div>
-              <div className="footer-heading">Contact</div>
-              <div className="footer-links">
-                <a href="mailto:ajaycarter728@gmail.com">ajaycarter728@gmail.com</a>
-                <a href="tel:+918428701890">+91 84287 01890</a>
-              </div>
-            </div>
-          </div>
-
-          <div className="footer-bar">
-            &copy; {new Date().getFullYear()} Willi Carter Prabhu. All rights reserved.
           </div>
         </div>
       </footer>
